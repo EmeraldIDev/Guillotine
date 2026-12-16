@@ -3,13 +3,21 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
-const KNOCKBACK_FORCE = 400.0
+const KNOCKBACK_FORCE = 800.0
 const FRICTION = 1500.0
 const RELOAD_FRAMES = 80
+const DRY_SOUND: AudioStream = preload("res://Assets/Dry.mp3")
 
 @onready var child_body: CharacterBody2D = $CharacterBody2D
 
 var reload_timer: int = 0
+var dry_player: AudioStreamPlayer
+
+
+func _ready() -> void:
+	dry_player = AudioStreamPlayer.new()
+	dry_player.stream = DRY_SOUND
+	add_child(dry_player)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -19,6 +27,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			velocity = knockback_dir * KNOCKBACK_FORCE
 			reload_timer = RELOAD_FRAMES
 			_play_hammer_animation()
+		else:
+			dry_player.play()
 
 
 func _play_hammer_animation() -> void:
