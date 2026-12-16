@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://bglif6o12b5jm"]
+[gd_scene format=4 uid="uid://bglif6o12b5jm"]
 
 [ext_resource type="Script" uid="uid://5c8x3nfpnjgk" path="res://Scripts/character_body_2d.gd" id="1_lvv5c"]
 [ext_resource type="Texture2D" uid="uid://btq8iy1ul6rqr" path="res://Assets/icon.svg" id="2_vgl5k"]
+[ext_resource type="Texture2D" uid="uid://51a3venrxti0" path="res://Assets/workspaceartifactsgodot_tile_woodbox-1.png" id="3_vgl5k"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fdg02"]
 animations = [{
@@ -17,9 +18,16 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fdg02"]
 size = Vector2(124, 128)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o30o5"]
+texture = ExtResource("3_vgl5k")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
 [sub_resource type="TileSet" id="TileSet_fdg02"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_o30o5")
 
 [node name="Node2D" type="Node2D" unique_id=891551726]
 
@@ -27,11 +35,14 @@ physics_layer_0/collision_layer = 1
 script = ExtResource("1_lvv5c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1728084780]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_fdg02")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=670248428]
 position = Vector2(0, -1)
+scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_fdg02")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=424897766]
+tile_map_data = PackedByteArray("AAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAANAAMAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_fdg02")
