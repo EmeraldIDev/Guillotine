@@ -74,7 +74,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Hammer",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o30o5"]
