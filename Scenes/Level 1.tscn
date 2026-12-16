@@ -95,6 +95,7 @@ scale = Vector2(0.8, 0.8)
 script = ExtResource("1_lvv5c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1728084780]
+position = Vector2(-3, -5)
 sprite_frames = SubResource("SpriteFrames_fdg02")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=670248428]
