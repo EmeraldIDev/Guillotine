@@ -5,54 +5,75 @@ const JUMP_VELOCITY = -600.0
 const KNOCKBACK_FORCE = 500.0
 const FRICTION = 800.0
 const RELOAD_FRAMES = 40
-const DRY_SOUND: AudioStream = preload("res://Assets/Sounds/Dry.mp3")
-const BULLET_SCENE: PackedScene = preload("res://Scenes/Bullet.tscn")
-const HAMMER_SOUND: AudioStream = preload("res://Assets/Sounds/Hammer.mp3")
-@onready var child_body: Node2D = $Gun
+
+const DRY_SOUND_PATH = "res://Assets/Sounds/Dry.mp3"
+const HAMMER_SOUND_PATH = "res://Assets/Sounds/Hammer.mp3"
+const BULLET_SCENE_PATH = "res://Scenes/Bullet.tscn"
+
+@onready var child_body: Node2D = get_node_or_null("Gun")
 
 var reload_timer: int = 0
 var dry_player: AudioStreamPlayer
 var hammer_player: AudioStreamPlayer
+var bullet_scene: PackedScene
+
 
 func _ready() -> void:
-	# Ensures bullets never hit the player even if you forgot to set the group in the editor
 	add_to_group("player")
 	
 	dry_player = AudioStreamPlayer.new()
-	dry_player.stream = DRY_SOUND
+	if ResourceLoader.exists(DRY_SOUND_PATH):
+		dry_player.stream = load(DRY_SOUND_PATH)
+	else:
+		push_warning("Missing Dry sound at: " + DRY_SOUND_PATH)
 	add_child(dry_player)
+	
 	hammer_player = AudioStreamPlayer.new()
-	hammer_player.stream = HAMMER_SOUND
+	if ResourceLoader.exists(HAMMER_SOUND_PATH):
+		hammer_player.stream = load(HAMMER_SOUND_PATH)
+	else:
+		push_warning("Missing Hammer sound at: " + HAMMER_SOUND_PATH)
 	add_child(hammer_player)
+	
+	if ResourceLoader.exists(BULLET_SCENE_PATH):
+		bullet_scene = load(BULLET_SCENE_PATH)
+	else:
+		push_warning("Missing Bullet scene at: " + BULLET_SCENE_PATH)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if reload_timer <= 0:
 			var mouse_pos := get_global_mouse_position()
 			var shoot_dir := (mouse_pos - global_position).normalized()
+			if shoot_dir == Vector2.ZERO:
+				shoot_dir = Vector2.RIGHT
 			
 			velocity = -shoot_dir * KNOCKBACK_FORCE
 			reload_timer = RELOAD_FRAMES
 			_play_hammer_animation()
-			hammer_player.play()
+			if hammer_player and hammer_player.stream:
+				hammer_player.play()
 			_spawn_bullet(shoot_dir)
 		else:
-			dry_player.play()
+			if dry_player and dry_player.stream:
+				dry_player.play()
 
 
 func _spawn_bullet(dir: Vector2) -> void:
-	if not child_body:
+	if not bullet_scene:
 		return
-	var bullet := BULLET_SCENE.instantiate()
-	var muzzle := child_body.get_node_or_null("Muzzle") as Marker2D
+	var bullet := bullet_scene.instantiate()
+	var muzzle := child_body.get_node_or_null("Muzzle") as Marker2D if child_body else null
 	
-	var spawn_pos := muzzle.global_position if muzzle else child_body.global_position
+	var spawn_pos := muzzle.global_position if muzzle else (child_body.global_position if child_body else global_position)
 	var aim_dir := (get_global_mouse_position() - spawn_pos).normalized()
 	if aim_dir == Vector2.ZERO:
 		aim_dir = dir
 		
 	bullet.global_position = spawn_pos
-	bullet.direction = aim_dir
+	if "direction" in bullet:
+		bullet.direction = aim_dir
 	bullet.rotation = aim_dir.angle()
 	
 	get_tree().current_scene.add_child(bullet)
