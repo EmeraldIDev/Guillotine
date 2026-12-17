@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://51a3venrxti0"
-path="res://.godot/imported/workspaceartifactsgodot_tile_woodbox-1.png-179784a555680330248cf15ff9afb86d.ctex"
+uid="uid://craelg0gi6dnb"
+path="res://.godot/imported/Bullet.png-01cfc6486bd6711d123faf51c40f38d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/workspaceartifactsgodot_tile_woodbox-1.png"
-dest_files=["res://.godot/imported/workspaceartifactsgodot_tile_woodbox-1.png-179784a555680330248cf15ff9afb86d.ctex"]
+source_file="res://Assets/Bullet.png"
+dest_files=["res://.godot/imported/Bullet.png-01cfc6486bd6711d123faf51c40f38d2.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1gsleh2pmnjb"
-path="res://.godot/imported/workspaceartifactsgodot_tile_woodbox.png-fb917a7037827b051289d96b7e5959f2.ctex"
+uid="uid://51a3venrxti0"
+path="res://.godot/imported/TileMapPlaceHolder.png-b3667918f18deee11cee2fc6a5deae9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/workspaceartifactsgodot_tile_woodbox.png"
-dest_files=["res://.godot/imported/workspaceartifactsgodot_tile_woodbox.png-fb917a7037827b051289d96b7e5959f2.ctex"]
+source_file="res://Assets/TileMapPlaceHolder.png"
+dest_files=["res://.godot/imported/TileMapPlaceHolder.png-b3667918f18deee11cee2fc6a5deae9c.ctex"]
 
 [params]
 

@@ -3,12 +3,14 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
-const KNOCKBACK_FORCE = 800.0
-const FRICTION = 1500.0
-const RELOAD_FRAMES = 80
+const KNOCKBACK_FORCE = 700.0
+const FRICTION = 800.0
+const RELOAD_FRAMES = 40
 const DRY_SOUND: AudioStream = preload("res://Assets/Dry.mp3")
+# Add this near the top with your other constants:
+const BULLET_SCENE: PackedScene = preload("res://Scenes/Bullet.tscn")
 
-@onready var child_body: CharacterBody2D = $CharacterBody2D
+@onready var child_body: Node2D = $Gun
 
 var reload_timer: int = 0
 var dry_player: AudioStreamPlayer
@@ -23,13 +25,30 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if reload_timer <= 0:
-			var knockback_dir := (global_position - get_global_mouse_position()).normalized()
-			velocity = knockback_dir * KNOCKBACK_FORCE
+			var mouse_pos := get_global_mouse_position()
+			var shoot_dir := (mouse_pos - global_position).normalized()
+			
+			# Apply recoil knockback
+			velocity = -shoot_dir * KNOCKBACK_FORCE
 			reload_timer = RELOAD_FRAMES
 			_play_hammer_animation()
+			_spawn_bullet(shoot_dir)
 		else:
 			dry_player.play()
 
+func _spawn_bullet(dir: Vector2) -> void:
+	if not child_body:
+		return
+	var bullet := BULLET_SCENE.instantiate()
+	var muzzle := child_body.get_node_or_null("Muzzle") as Marker2D
+	
+	# Spawn at the barrel tip if Muzzle exists, otherwise at the gun's origin
+	bullet.global_position = muzzle.global_position if muzzle else child_body.global_position
+	bullet.direction = dir
+	bullet.rotation = dir.angle()
+	
+	# Add to the main scene so the bullet doesn't move with the player
+	get_tree().current_scene.add_child(bullet)
 
 func _play_hammer_animation() -> void:
 	if not child_body:
