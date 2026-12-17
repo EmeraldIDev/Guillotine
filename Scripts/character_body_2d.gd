@@ -16,7 +16,7 @@ var reload_timer: int = 0
 var dry_player: AudioStreamPlayer
 var hammer_player: AudioStreamPlayer
 var bullet_scene: PackedScene
-
+var fire_player: AudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("player")
@@ -34,7 +34,12 @@ func _ready() -> void:
 	else:
 		push_warning("Missing Hammer sound at: " + HAMMER_SOUND_PATH)
 	add_child(hammer_player)
-	
+	fire_player = AudioStreamPlayer.new()
+	if ResourceLoader.exists(HAMMER_SOUND_PATH):
+		fire_player.stream = load(HAMMER_SOUND_PATH)
+	else:
+		push_warning("Missing Hammer sound at: " + HAMMER_SOUND_PATH)
+	add_child(fire_player)
 	if ResourceLoader.exists(BULLET_SCENE_PATH):
 		bullet_scene = load(BULLET_SCENE_PATH)
 	else:
@@ -51,9 +56,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 			velocity = -shoot_dir * KNOCKBACK_FORCE
 			reload_timer = RELOAD_FRAMES
-			_play_hammer_animation()
-			if hammer_player and hammer_player.stream:
-				hammer_player.play()
+			_play_fire_animation()
+			if fire_player and fire_player.stream:
+				fire_player.play()
 			_spawn_bullet(shoot_dir)
 		else:
 			if dry_player and dry_player.stream:
@@ -90,6 +95,16 @@ func _play_hammer_animation() -> void:
 	if anim_sprite and anim_sprite.sprite_frames and anim_sprite.sprite_frames.has_animation("Hammer"):
 		anim_sprite.play("Hammer")
 
+func _play_fire_animation() -> void:
+	if not child_body:
+		return
+	var anim_player := child_body.get_node_or_null("AnimationPlayer") as AnimationPlayer
+	if anim_player and anim_player.has_animation("Fire"):
+		anim_player.play("Fire")
+		return
+	var anim_sprite := child_body.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+	if anim_sprite and anim_sprite.sprite_frames and anim_sprite.sprite_frames.has_animation("Fire"):
+		anim_sprite.play("Fire")
 
 func _physics_process(delta: float) -> void:
 	if reload_timer > 0:
