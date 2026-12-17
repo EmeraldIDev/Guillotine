@@ -215,7 +215,7 @@ scale = Vector2(0.3999998, 0.3999998)
 shape = SubResource("RectangleShape2D_fdg02")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1463307557]
-zoom = Vector2(0.6, 0.6)
+zoom = Vector2(0.8, 0.8)
 position_smoothing_enabled = true
 position_smoothing_speed = 3.975
 
