@@ -105,8 +105,9 @@ scale = Vector2(0.4, 0.4)
 shape = SubResource("RectangleShape2D_fdg02")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1463307557]
+zoom = Vector2(0.6, 0.6)
 position_smoothing_enabled = true
-position_smoothing_speed = 4.0
+position_smoothing_speed = 3.975
 
 [node name="Gun" type="Node2D" parent="Player" unique_id=270216514]
 scale = Vector2(1.2499999, 1.2499999)
