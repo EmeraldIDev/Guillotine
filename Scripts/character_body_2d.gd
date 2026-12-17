@@ -7,12 +7,12 @@ const FRICTION = 800.0
 const RELOAD_FRAMES = 40
 const DRY_SOUND: AudioStream = preload("res://Assets/Sounds/Dry.mp3")
 const BULLET_SCENE: PackedScene = preload("res://Scenes/Bullet.tscn")
-
+const HAMMER_SOUND: AudioStream = preload("res://Assets/Sounds/Hammer.mp3")
 @onready var child_body: Node2D = $Gun
 
 var reload_timer: int = 0
 var dry_player: AudioStreamPlayer
-
+var hammer_player: AudioStreamPlayer
 
 func _ready() -> void:
 	# Ensures bullets never hit the player even if you forgot to set the group in the editor
@@ -21,7 +21,9 @@ func _ready() -> void:
 	dry_player = AudioStreamPlayer.new()
 	dry_player.stream = DRY_SOUND
 	add_child(dry_player)
-
+	hammer_player = AudioStreamPlayer.new()
+	hammer_player.stream = HAMMER_SOUND
+	add_child(hammer_player)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -32,6 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			velocity = -shoot_dir * KNOCKBACK_FORCE
 			reload_timer = RELOAD_FRAMES
 			_play_hammer_animation()
+			hammer_player.play()
 			_spawn_bullet(shoot_dir)
 		else:
 			dry_player.play()
