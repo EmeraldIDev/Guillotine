@@ -67,7 +67,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if dry_player and dry_player.stream:
 				dry_player.play()
 
-
 func _spawn_bullet(dir: Vector2) -> void:
 	if not bullet_scene:
 		return
