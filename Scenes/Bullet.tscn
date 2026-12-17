@@ -50,6 +50,7 @@ animations = [{
 script = ExtResource("1_14k46")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1420438348]
+scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_fdg02")
 animation = &"new_animation"
 autoplay = "new_animation"
