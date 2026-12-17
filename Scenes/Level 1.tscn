@@ -125,7 +125,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Fire",
-"speed": 10.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -227,7 +227,7 @@ script = ExtResource("3_rwcms")
 position = Vector2(36, 0)
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_g2pb7")
-animation = &"Hammer"
+animation = &"Fire"
 
 [node name="Muzzle" type="Marker2D" parent="Player/Gun" unique_id=1924384783]
 position = Vector2(54, -6)
