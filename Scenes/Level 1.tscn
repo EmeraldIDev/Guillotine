@@ -83,10 +83,10 @@ texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
-[sub_resource type="TileSet" id="TileSet_fdg02"]
+[sub_resource type="TileSet" id="TileSet_2enl5"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/1 = SubResource("TileSetAtlasSource_o30o5")
+sources/3 = SubResource("TileSetAtlasSource_rwcms")
 
 [node name="Node2D" type="Node2D" unique_id=891551726]
 
@@ -106,7 +106,7 @@ shape = SubResource("RectangleShape2D_fdg02")
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1463307557]
 zoom = Vector2(1.3, 1.3)
 position_smoothing_enabled = true
-position_smoothing_speed = 4.0
+position_smoothing_speed = 3.975
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="CharacterBody2D" unique_id=1620772071]
 position = Vector2(25, 0)
