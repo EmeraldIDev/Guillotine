@@ -7,9 +7,9 @@ const FRICTION = 800.0
 const RELOAD_FRAMES = 40
 
 const DRY_SOUND_PATH = "res://Assets/Sounds/Dry.mp3"
-const HAMMER_SOUND_PATH = "res://Assets/Sounds/Hammer.mp3"
+const HAMMER_SOUND_PATH = "res://Assets/Hammer.mp3"
 const BULLET_SCENE_PATH = "res://Scenes/Bullet.tscn"
-const FIRE_SOUND_PATH = "res://Assets/Sounds/fire"
+const FIRE_SOUND_PATH = "res://Assets/Sounds/fire.mp3"
 
 @onready var child_body: Node2D = get_node_or_null("Gun")
 
@@ -34,13 +34,15 @@ func _ready() -> void:
 		hammer_player.stream = load(HAMMER_SOUND_PATH)
 	else:
 		push_warning("Missing Hammer sound at: " + HAMMER_SOUND_PATH)
-	add_child(fire_player)
+	add_child(hammer_player)
+	
 	fire_player = AudioStreamPlayer.new()
 	if ResourceLoader.exists(FIRE_SOUND_PATH):
 		fire_player.stream = load(FIRE_SOUND_PATH)
 	else:
-		push_warning("Missing Hammer sound at: " + HAMMER_SOUND_PATH)
+		push_warning("Missing Fire sound at: " + FIRE_SOUND_PATH)
 	add_child(fire_player)
+	
 	if ResourceLoader.exists(BULLET_SCENE_PATH):
 		bullet_scene = load(BULLET_SCENE_PATH)
 	else:
