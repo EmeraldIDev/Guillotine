@@ -49,6 +49,9 @@ func _create_sfx_player(path: String, polyphony: int = 4) -> AudioStreamPlayer:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if reload_timer <= 0:
+			if child_body and child_body.has_method("update_aim"):
+				child_body.update_aim()
+				
 			var shoot_dir := child_body.global_transform.x.normalized() if child_body else (get_global_mouse_position() - global_position).normalized()
 			if shoot_dir == Vector2.ZERO:
 				shoot_dir = Vector2.RIGHT
@@ -63,6 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			if dry_player and dry_player.stream:
 				dry_player.play()
+
 
 func _spawn_bullet(dir: Vector2) -> void:
 	if not bullet_scene:
