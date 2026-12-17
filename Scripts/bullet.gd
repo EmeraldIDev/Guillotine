@@ -1,6 +1,6 @@
 extends Area2D
 
-const SPEED = 1500.0
+const SPEED = 2000.0
 var direction := Vector2.RIGHT
 
 func _ready() -> void:

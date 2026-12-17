@@ -46,6 +46,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdg02"]
+size = Vector2(8, 5)
+
 [node name="Area2D" type="Area2D" unique_id=2067802544]
 script = ExtResource("1_14k46")
 
@@ -53,3 +56,6 @@ script = ExtResource("1_14k46")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_fdg02")
 autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1257533136]
+shape = SubResource("RectangleShape2D_fdg02")
