@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://5c8x3nfpnjgk" path="res://Scripts/character_body_2d.gd" id="1_lvv5c"]
 [ext_resource type="Texture2D" uid="uid://b1iqm8qpbuk0i" path="res://Assets/cowboy.png" id="2_vgl5k"]
 [ext_resource type="Texture2D" uid="uid://b685hal2gulu0" path="res://Assets/Hammer.png" id="3_o30o5"]
-[ext_resource type="Script" uid="uid://b4rrk1l4c1e6k" path="res://Scripts/gun.gd" id="3_rwcms"]
+[ext_resource type="Script" path="res://Scenes/gun.gd" id="3_rwcms"]
+[ext_resource type="Texture2D" path="res://Assets/workspaceartifactsgodot_tile_woodbox.png" id="3_vgl5k"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fdg02"]
 animations = [{
@@ -73,14 +74,11 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Hammer",
-"speed": 10.0
+"speed": 8.0
 }]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o30o5"]
-load_path = "res://.godot/imported/workspaceartifactsgodot_tile_woodbox.png-fb917a7037827b051289d96b7e5959f2.ctex"
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o30o5"]
-texture = SubResource("CompressedTexture2D_o30o5")
+texture = ExtResource("3_vgl5k")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
@@ -92,35 +90,32 @@ sources/1 = SubResource("TileSetAtlasSource_o30o5")
 
 [node name="Node2D" type="Node2D" unique_id=891551726]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=540744502]
-position = Vector2(196.99998, -21.999998)
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=540744502]
 scale = Vector2(0.8, 0.8)
 script = ExtResource("1_lvv5c")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1728084780]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1728084780]
 position = Vector2(-3, -5)
 sprite_frames = SubResource("SpriteFrames_fdg02")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=670248428]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=670248428]
 position = Vector2(0, -1)
 scale = Vector2(0.4, 0.4)
 shape = SubResource("RectangleShape2D_fdg02")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1463307557]
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1463307557]
+zoom = Vector2(1.3, 1.3)
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 
-[node name="Gun" type="Node2D" parent="Player" unique_id=270216514]
-scale = Vector2(1.2499999, 1.2499999)
+[node name="CharacterBody2D" type="CharacterBody2D" parent="CharacterBody2D" unique_id=1620772071]
+position = Vector2(25, 0)
 script = ExtResource("3_rwcms")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player/Gun" unique_id=1313521108]
-position = Vector2(36, 0)
-scale = Vector2(0.8, 0.8)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D/CharacterBody2D" unique_id=1313521108]
+position = Vector2(20, 0)
 sprite_frames = SubResource("SpriteFrames_g2pb7")
 animation = &"Hammer"
-
-[node name="Muzzle" type="Marker2D" parent="Player/Gun" unique_id=1924384783]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=424897766]
 tile_map_data = PackedByteArray("AAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAANAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAQAAMAAQAAAAAAAAARAAMAAQAAAAAAAAASAAMAAQAAAAAAAAATAAMAAQAAAAAAAAAUAAMAAQAAAAAAAAAVAAMAAQAAAAAAAAAWAAMAAQAAAAAAAAAXAAMAAQAAAAAAAAAYAAMAAQAAAAAAAAAZAAMAAQAAAAAAAAAaAAMAAQAAAAAAAAAbAAMAAQAAAAAAAAD+/wMAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAD+/wQAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wYAAQAAAAAAAAD//wQAAQAAAAAAAAD//wUAAQAAAAAAAAD//wYAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAQAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAQAAAAAAAAADAAYAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAYAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAAAAAAFAAYAAQAAAAAAAAAGAAQAAQAAAAAAAAAGAAUAAQAAAAAAAAAGAAYAAQAAAAAAAAAHAAQAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAYAAQAAAAAAAAAIAAQAAQAAAAAAAAAIAAUAAQAAAAAAAAAIAAYAAQAAAAAAAAAJAAQAAQAAAAAAAAAJAAUAAQAAAAAAAAAJAAYAAQAAAAAAAAAKAAQAAQAAAAAAAAAKAAUAAQAAAAAAAAAKAAYAAQAAAAAAAAALAAQAAQAAAAAAAAALAAUAAQAAAAAAAAALAAYAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAAMAAYAAQAAAAAAAAANAAQAAQAAAAAAAAANAAUAAQAAAAAAAAANAAYAAQAAAAAAAAAOAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAAOAAYAAQAAAAAAAAAPAAQAAQAAAAAAAAAPAAUAAQAAAAAAAAAPAAYAAQAAAAAAAAAQAAQAAQAAAAAAAAAQAAUAAQAAAAAAAAAQAAYAAQAAAAAAAAARAAQAAQAAAAAAAAARAAUAAQAAAAAAAAARAAYAAQAAAAAAAAASAAQAAQAAAAAAAAASAAUAAQAAAAAAAAASAAYAAQAAAAAAAAATAAQAAQAAAAAAAAATAAUAAQAAAAAAAAATAAYAAQAAAAAAAAAUAAQAAQAAAAAAAAAUAAUAAQAAAAAAAAAUAAYAAQAAAAAAAAAVAAQAAQAAAAAAAAAVAAUAAQAAAAAAAAAVAAYAAQAAAAAAAAAWAAQAAQAAAAAAAAAWAAUAAQAAAAAAAAAWAAYAAQAAAAAAAAAXAAQAAQAAAAAAAAAXAAUAAQAAAAAAAAAXAAYAAQAAAAAAAAAYAAQAAQAAAAAAAAAYAAUAAQAAAAAAAAAYAAYAAQAAAAAAAAAZAAQAAQAAAAAAAAAZAAUAAQAAAAAAAAAZAAYAAQAAAAAAAAAaAAQAAQAAAAAAAAAaAAUAAQAAAAAAAAAaAAYAAQAAAAAAAAAbAAQAAQAAAAAAAAAbAAUAAQAAAAAAAAAbAAYAAQAAAAAAAAAMAAAAAQAAAAAAAAATAAAAAQAAAAAAAAAZAP//AQAAAAAAAAA=")
