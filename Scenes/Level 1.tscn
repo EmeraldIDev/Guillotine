@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://5c8x3nfpnjgk" path="res://Scripts/character_body_2d.gd" id="1_lvv5c"]
 [ext_resource type="Texture2D" uid="uid://dlhshwsipr34s" path="res://Assets/ CowBoy_Final.png" id="2_6jqpp"]
 [ext_resource type="Texture2D" uid="uid://b1iqm8qpbuk0i" path="res://Assets/cowboy.png" id="2_vgl5k"]
+[ext_resource type="Texture2D" uid="uid://pst864vryty6" path="res://Assets/COWBOI.png" id="2_ycu76"]
 [ext_resource type="Texture2D" uid="uid://b685hal2gulu0" path="res://Assets/Hammer.png" id="3_o30o5"]
 [ext_resource type="Script" uid="uid://b4rrk1l4c1e6k" path="res://Scripts/gun.gd" id="3_rwcms"]
 [ext_resource type="Texture2D" uid="uid://dyah1lx50j0d3" path="res://Assets/Tileset.png" id="5_a2n4b"]
@@ -11,6 +12,9 @@
 [sub_resource type="SpriteFrames" id="SpriteFrames_fdg02"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ycu76")
+}, {
 "duration": 1.0,
 "texture": ExtResource("2_6jqpp")
 }, {
@@ -23,7 +27,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fdg02"]
-size = Vector2(81.249985, 128)
+size = Vector2(81.249985, 154.62503)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rwcms"]
 atlas = ExtResource("3_o30o5")
@@ -114,12 +118,12 @@ scale = Vector2(0.8, 0.8)
 script = ExtResource("1_lvv5c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1728084780]
-position = Vector2(-1.2499887, -2.861023e-06)
+position = Vector2(-1.2499887, -2.5000026)
 sprite_frames = SubResource("SpriteFrames_fdg02")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=670248428]
-position = Vector2(1.5258789e-05, -1)
-scale = Vector2(0.39999992, 0.39999992)
+position = Vector2(1.5258789e-05, -2.8250046)
+scale = Vector2(0.3999999, 0.3999999)
 shape = SubResource("RectangleShape2D_fdg02")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1463307557]
