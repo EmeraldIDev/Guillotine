@@ -9,7 +9,7 @@ const RELOAD_FRAMES = 40
 const DRY_SOUND_PATH = "res://Assets/Sounds/Dry.mp3"
 const HAMMER_SOUND_PATH = "res://Assets/Hammer.mp3"
 const BULLET_SCENE_PATH = "res://Scenes/Bullet.tscn"
-const FIRE_SOUND_PATH = "res://Assets/Sounds/fire.mp3"
+const FIRE_SOUND_PATH = "res://Assets/Sounds/fire1.mp3"
 
 @onready var child_body: Node2D = get_node_or_null("Gun")
 
