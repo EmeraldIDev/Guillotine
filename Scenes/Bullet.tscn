@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b685hal2gulu0" path="res://Assets/Hammer.png" id="4_a2eq7"]
 [ext_resource type="Texture2D" uid="uid://dhhfpv2emi61b" path="res://Assets/TileMapPlaceHolder.png" id="5_34s0o"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_fdg02"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_2enl5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
