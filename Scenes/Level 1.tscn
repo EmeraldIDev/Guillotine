@@ -115,10 +115,11 @@ script = ExtResource("1_lvv5c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1728084780]
 position = Vector2(-1.2499887, -2.861023e-06)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_fdg02")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=670248428]
-position = Vector2(1.5258789e-05, -1)
+position = Vector2(2.500015, 3.7499962)
 scale = Vector2(0.39999992, 0.39999992)
 shape = SubResource("RectangleShape2D_fdg02")
 

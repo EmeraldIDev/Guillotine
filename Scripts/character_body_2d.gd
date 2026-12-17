@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
-const KNOCKBACK_FORCE = 500.0
+const KNOCKBACK_FORCE = 200.0
 const FRICTION = 800.0
 const RELOAD_FRAMES = 40
 
