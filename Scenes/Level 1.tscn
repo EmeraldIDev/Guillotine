@@ -113,7 +113,7 @@ sources/0 = SubResource("TileSetAtlasSource_6jqpp")
 metadata/_edit_vertical_guides_ = [-1263.0]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=540744502]
-position = Vector2(196.99998, -21.999998)
+position = Vector2(196, -31)
 scale = Vector2(0.8, 0.8)
 script = ExtResource("1_lvv5c")
 

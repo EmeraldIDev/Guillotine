@@ -2,13 +2,13 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
-const KNOCKBACK_FORCE = 500.0
+const KNOCKBACK_FORCE = 200.0
 const FRICTION = 800.0
 const RELOAD_FRAMES = 40
 
 const DRY_SOUND_PATH = "res://Assets/Sounds/Dry.mp3"
 const HAMMER_SOUND_PATH = "res://Assets/Sounds/Hammer.mp3"
-const BULLET_SCENE_PATH = "res://Scenes/Bullet.tscn"
+const BULLET_SCENE_PATH = "res://Scenes/DUP.tscn"
 
 @onready var child_body: Node2D = get_node_or_null("Gun")
 
