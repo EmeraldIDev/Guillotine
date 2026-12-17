@@ -6,7 +6,7 @@ const JUMP_VELOCITY = -600.0
 const KNOCKBACK_FORCE = 700.0
 const FRICTION = 800.0
 const RELOAD_FRAMES = 40
-const DRY_SOUND: AudioStream = preload("res://Assets/Dry.mp3")
+const DRY_SOUND: AudioStream = preload("res://Assets/Sounds/Dry.mp3")
 # Add this near the top with your other constants:
 const BULLET_SCENE: PackedScene = preload("res://Scenes/Bullet.tscn")
 
