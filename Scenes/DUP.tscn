@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://d3mrsh0501bgd"]
+[gd_scene format=3 uid="uid://bgaqgbre2f0f1"]
 
 [ext_resource type="Script" uid="uid://5c8x3nfpnjgk" path="res://Scripts/character_body_2d.gd" id="1_paaeg"]
-[ext_resource type="Texture2D" uid="uid://dlhshwsipr34s" path="res://Assets/ CowBoy_Final.png" id="2_riw7d"]
-[ext_resource type="Texture2D" uid="uid://b1iqm8qpbuk0i" path="res://Assets/cowboy.png" id="3_4rq1d"]
+[ext_resource type="Texture2D" uid="uid://dlhshwsipr34s" path="res://Assets/Player/ CowBoy_Final.png" id="2_riw7d"]
+[ext_resource type="Texture2D" uid="uid://b1iqm8qpbuk0i" path="res://Assets/Player/cowboy.png" id="3_4rq1d"]
 [ext_resource type="Script" uid="uid://b4rrk1l4c1e6k" path="res://Scripts/gun.gd" id="4_w4ewf"]
 [ext_resource type="Texture2D" uid="uid://b685hal2gulu0" path="res://Assets/Hammer.png" id="5_md225"]
 

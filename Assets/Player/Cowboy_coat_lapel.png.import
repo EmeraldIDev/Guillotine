@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1iqm8qpbuk0i"
-path="res://.godot/imported/cowboy.png-568e2a32e15435453e399162eb6ab47a.ctex"
+uid="uid://cd06a275sa6ng"
+path="res://.godot/imported/Cowboy_coat_lapel.png-daa81b2ff41478ae606faac5b221717d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/cowboy.png"
-dest_files=["res://.godot/imported/cowboy.png-568e2a32e15435453e399162eb6ab47a.ctex"]
+source_file="res://Assets/Player/Cowboy_coat_lapel.png"
+dest_files=["res://.godot/imported/Cowboy_coat_lapel.png-daa81b2ff41478ae606faac5b221717d.ctex"]
 
 [params]
 

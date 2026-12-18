@@ -4,7 +4,7 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
 const KNOCKBACK_FORCE = 500.0
 const FRICTION = 800.0
-const RELOAD_FRAMES = 40
+const RELOAD_FRAMES = 60
 const HAMMER_TRIGGER_FRAME = 18
 
 const DRY_SOUND_PATH = "res://Assets/Sounds/Dry.mp3"
@@ -66,7 +66,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			if dry_player and dry_player.stream:
 				dry_player.play()
-
 
 func _spawn_bullet(dir: Vector2) -> void:
 	if not bullet_scene:

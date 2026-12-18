@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pst864vryty6"
-path="res://.godot/imported/COWBOI.png-54a8ae76e9ac36c0937bb5a6cc393118.ctex"
+uid="uid://b1iqm8qpbuk0i"
+path="res://.godot/imported/cowboy.png-92b70d5fc3c0b847d8317956d864b425.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/COWBOI.png"
-dest_files=["res://.godot/imported/COWBOI.png-54a8ae76e9ac36c0937bb5a6cc393118.ctex"]
+source_file="res://Assets/Player/cowboy.png"
+dest_files=["res://.godot/imported/cowboy.png-92b70d5fc3c0b847d8317956d864b425.ctex"]
 
 [params]
 
