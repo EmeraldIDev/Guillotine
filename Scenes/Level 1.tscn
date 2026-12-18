@@ -238,4 +238,4 @@ tile_map_data = PackedByteArray("AAD7/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD9/wAAAAAAAAA
 tile_set = SubResource("TileSet_2enl5")
 
 [node name="Area2D" parent="." unique_id=1302957503 instance=ExtResource("10_oaib7")]
-position = Vector2(0, 417)
+position = Vector2(0, 435)
