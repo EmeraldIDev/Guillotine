@@ -221,7 +221,6 @@ position_smoothing_enabled = true
 position_smoothing_speed = 3.975
 
 [node name="Gun" type="Node2D" parent="Player" unique_id=270216514]
-position = Vector2(0, -7.499999)
 scale = Vector2(1.2499999, 1.2499999)
 script = ExtResource("3_rwcms")
 
