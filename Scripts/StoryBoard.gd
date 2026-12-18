@@ -1,3 +1,2 @@
-#this game is about some fight or a somthing... We don't know what started it or if anything started it
-#or if shooting each other with revolvors was as fun back then as it is now!
-#bang
+I don't nawo wut's sopust to be here but it's going to be somehting yummy!
+I nam a flack head
