@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://7up3dwnyn0x3"]
+
+[ext_resource type="Script" uid="uid://h6qr26knmcs" path="res://Scenes/killzone.gd" id="1_dviv5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fdg02"]
+
+[node name="Area2D" type="Area2D" unique_id=1302957503]
+script = ExtResource("1_dviv5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=609768949]
+shape = SubResource("WorldBoundaryShape2D_fdg02")

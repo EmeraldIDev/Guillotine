@@ -129,3 +129,6 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, FRICTION * delta)
 
 	move_and_slide()
+
+func die() -> void:
+	get_tree().call_deferred("reload_current_scene")
