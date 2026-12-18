@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://btms83ggtkmrj"]
+
+[ext_resource type="Script" uid="uid://dfcqklu06t6y2" path="res://Scripts/Player_Positions.gd" id="1_6cvn1"]
+[ext_resource type="Texture2D" uid="uid://pst864vryty6" path="res://Assets/Player/COWBOI.png" id="2_fer7u"]
+[ext_resource type="Texture2D" uid="uid://dlhshwsipr34s" path="res://Assets/Player/ CowBoy_Final.png" id="3_poxct"]
+[ext_resource type="Texture2D" uid="uid://b1iqm8qpbuk0i" path="res://Assets/Player/cowboy.png" id="4_dup0t"]
+[ext_resource type="Texture2D" uid="uid://dofq08ds773r" path="res://Assets/Revolver_Fire.png" id="6_oln36"]
+[ext_resource type="Texture2D" uid="uid://b685hal2gulu0" path="res://Assets/Hammer.png" id="7_l336e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fdg02"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fer7u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_poxct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dup0t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdg02"]
+size = Vector2(93.74993, 190.62508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3fo5"]
+atlas = ExtResource("6_oln36")
+region = Rect2(0, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn8db"]
+atlas = ExtResource("6_oln36")
+region = Rect2(64, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pjx5"]
+atlas = ExtResource("6_oln36")
+region = Rect2(128, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jf5j"]
+atlas = ExtResource("6_oln36")
+region = Rect2(192, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8685r"]
+atlas = ExtResource("6_oln36")
+region = Rect2(256, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4dmw"]
+atlas = ExtResource("6_oln36")
+region = Rect2(320, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5td6"]
+atlas = ExtResource("7_l336e")
+region = Rect2(0, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaib7"]
+atlas = ExtResource("7_l336e")
+region = Rect2(64, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_empr2"]
+atlas = ExtResource("7_l336e")
+region = Rect2(128, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tqua"]
+atlas = ExtResource("7_l336e")
+region = Rect2(192, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho4pc"]
+atlas = ExtResource("7_l336e")
+region = Rect2(256, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hyjn"]
+atlas = ExtResource("7_l336e")
+region = Rect2(320, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5ue1"]
+atlas = ExtResource("7_l336e")
+region = Rect2(384, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31o0n"]
+atlas = ExtResource("7_l336e")
+region = Rect2(384, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32kvr"]
+atlas = ExtResource("7_l336e")
+region = Rect2(192, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5fro"]
+atlas = ExtResource("7_l336e")
+region = Rect2(128, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kr7n"]
+atlas = ExtResource("7_l336e")
+region = Rect2(64, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73s1l"]
+atlas = ExtResource("7_l336e")
+region = Rect2(0, 0, 64, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g2pb7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3fo5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sn8db")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pjx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jf5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8685r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4dmw")
+}],
+"loop": 0,
+"name": &"Fire",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5td6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oaib7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_empr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2tqua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho4pc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hyjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5ue1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31o0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32kvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5fro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kr7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73s1l")
+}],
+"loop": 0,
+"name": &"Hammer",
+"speed": 50.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=891551726]
+metadata/_edit_vertical_guides_ = [-1263.0]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=540744502]
+z_index = 5
+position = Vector2(-0.99998474, -33)
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_6cvn1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1728084780]
+position = Vector2(-1.2499887, -2.5000026)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_fdg02")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=670248428]
+position = Vector2(2.5, 4.375004)
+scale = Vector2(0.3999998, 0.3999998)
+shape = SubResource("RectangleShape2D_fdg02")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1463307557]
+zoom = Vector2(0.8, 0.8)
+position_smoothing_enabled = true
+position_smoothing_speed = 3.975
+
+[node name="Gun" type="Node2D" parent="Player" unique_id=270216514]
+position = Vector2(0, -7.499999)
+scale = Vector2(1.2499999, 1.2499999)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player/Gun" unique_id=1313521108]
+position = Vector2(36, 0)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_g2pb7")
+animation = &"Fire"
+
+[node name="Muzzle" type="Marker2D" parent="Player/Gun" unique_id=1924384783]
+position = Vector2(54, -6)

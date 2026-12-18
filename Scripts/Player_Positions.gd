@@ -1,10 +1,10 @@
 extends Node
 
-@onready var player = $Player
-@onready var gun = $Player/Gun
+@onready var player = $"../Player"
+@onready var gun = $"../Player/Gun"
 
-var position_player =[player.position, ]
-var position_gun =[gun.rotation, ]
+@onready var position_player =[player.position, ]
+@onready var position_gun =[gun.rotation, ]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

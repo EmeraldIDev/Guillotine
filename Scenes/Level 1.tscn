@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dhhfpv2emi61b" path="res://Assets/TileMapPlaceHolder.png" id="5_rwcms"]
 [ext_resource type="Texture2D" uid="uid://dofq08ds773r" path="res://Assets/Revolver_Fire.png" id="6_d5td6"]
 [ext_resource type="PackedScene" uid="uid://7up3dwnyn0x3" path="res://Scenes/Killzone.tscn" id="10_oaib7"]
+[ext_resource type="Script" uid="uid://dfcqklu06t6y2" path="res://Scripts/Player_Positions.gd" id="11_empr2"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fdg02"]
 animations = [{
@@ -239,3 +240,6 @@ tile_set = SubResource("TileSet_2enl5")
 
 [node name="Area2D" parent="." unique_id=1302957503 instance=ExtResource("10_oaib7")]
 position = Vector2(0, 435)
+
+[node name="PlayerTracker" type="Node" parent="." unique_id=723116167]
+script = ExtResource("11_empr2")
